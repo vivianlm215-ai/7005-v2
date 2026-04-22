@@ -308,7 +308,7 @@ export function AICoaching() {
     setErrorMessage(null);
     setState("uploading");
     setProgress(0);
-    
+
     // Simulate upload progress
     const interval = setInterval(() => {
       setProgress((p) => {
@@ -370,7 +370,7 @@ export function AICoaching() {
         (analysisResult.shotAnalysis.forehand.successRate +
           analysisResult.shotAnalysis.backhand.successRate +
           analysisResult.shotAnalysis.serve.successRate) /
-          3
+        3
       ),
       positiveReinforcement:
         analysisResult.technicalInsights[0]?.description ||
@@ -394,7 +394,7 @@ export function AICoaching() {
           score: Math.round(
             (analysisResult.shotAnalysis.forehand.successRate +
               analysisResult.shotAnalysis.backhand.successRate) /
-              2
+            2
           ),
           max: 100,
         },
@@ -579,11 +579,10 @@ export function AICoaching() {
                               setEquipmentInput("");
                               setShowEquipmentSuggestions(false);
                             }}
-                            className={`flex-shrink-0 px-3 py-1.5 rounded-lg border transition-all ${
-                              selectedSport === s
+                            className={`flex-shrink-0 px-3 py-1.5 rounded-lg border transition-all ${selectedSport === s
                                 ? "bg-teal-50 border-teal-200 text-teal-700"
                                 : "bg-gray-50 border-gray-200 text-gray-600 hover:border-gray-300"
-                            }`}
+                              }`}
                             style={{ fontSize: "0.75rem", fontWeight: 600, whiteSpace: "nowrap" }}
                           >
                             {s}
@@ -689,11 +688,10 @@ export function AICoaching() {
                       <div className="grid grid-cols-2 gap-2 mb-4">
                         <button
                           onClick={() => setUploadMethod("camera")}
-                          className={`flex flex-col items-center gap-1.5 py-3.5 rounded-xl border-2 transition-all ${
-                            uploadMethod === "camera"
+                          className={`flex flex-col items-center gap-1.5 py-3.5 rounded-xl border-2 transition-all ${uploadMethod === "camera"
                               ? "bg-teal-50 border-teal-300"
                               : "bg-gray-50 border-gray-200 hover:border-teal-200"
-                          }`}
+                            }`}
                         >
                           <Camera className={`w-5 h-5 ${uploadMethod === "camera" ? "text-teal-600" : "text-gray-400"}`} />
                           <span className={`${uploadMethod === "camera" ? "text-teal-700" : "text-gray-600"}`} style={{ fontSize: "0.75rem", fontWeight: 700 }}>
@@ -727,9 +725,8 @@ export function AICoaching() {
                               {/* AR skeleton overlay */}
                               <div className="absolute inset-0 flex items-center justify-center">
                                 <div
-                                  className={`border-2 rounded-2xl transition-all duration-700 ${
-                                    arBodyDetected ? "border-emerald-500 shadow-lg shadow-emerald-500/30" : "border-dashed border-teal-400/60"
-                                  }`}
+                                  className={`border-2 rounded-2xl transition-all duration-700 ${arBodyDetected ? "border-emerald-500 shadow-lg shadow-emerald-500/30" : "border-dashed border-teal-400/60"
+                                    }`}
                                   style={{ width: "38%", height: "75%", position: "relative" }}
                                 >
                                   {/* Skeleton joints */}
@@ -821,24 +818,8 @@ export function AICoaching() {
                       {/* Drop zone (shown when no method selected) */}
                       {!uploadMethod && (
                         <>
-                          
+
                           <input ref={fileInputRef} type="file" accept="video/*" className="hidden" onChange={handleFileChange} />
-
-                          {/* Demo button */}
-                          <div className="mt-4 flex items-center gap-3">
-                            <div className="flex-1 h-px bg-gray-100" />
-                            <span className="text-gray-400" style={{ fontSize: "0.75rem" }}>or try a demo</span>
-                            <div className="flex-1 h-px bg-gray-100" />
-                          </div>
-                          <button
-                            onClick={() => { setUploadedFile("demo_tennis_serve.mp4"); runRealAnalysis(new File([], "demo.mp4")); }}
-                            className="mt-3 w-full flex items-center justify-center gap-2 bg-gray-50 border border-gray-200 hover:bg-gray-100 text-gray-700 py-2.5 rounded-xl transition-colors"
-                            style={{ fontSize: "0.875rem", fontWeight: 600 }}
-                          >
-                            <Play className="w-4 h-4 text-teal-600" fill="currentColor" />
-                            Analyze Demo Video
-                          </button>
-
                           {errorMessage && (
                             <motion.div
                               initial={{ opacity: 0, y: 8 }}
@@ -920,9 +901,8 @@ export function AICoaching() {
                         return (
                           <div
                             key={i}
-                            className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 transition-all ${
-                              done ? "bg-emerald-50" : active ? "bg-teal-50" : "bg-gray-50"
-                            }`}
+                            className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 transition-all ${done ? "bg-emerald-50" : active ? "bg-teal-50" : "bg-gray-50"
+                              }`}
                           >
                             {done
                               ? <CheckCircle className="w-3 h-3 text-emerald-600 flex-shrink-0" />
@@ -1051,9 +1031,8 @@ export function AICoaching() {
                       {analysisResult?.technicalInsights.map((insight, i) => (
                         <motion.div
                           key={i}
-                          className={`p-4 rounded-2xl border ${
-                            insight.severity === "high" ? "bg-amber-50 border-amber-100" : "bg-blue-50 border-blue-100"
-                          }`}
+                          className={`p-4 rounded-2xl border ${insight.severity === "high" ? "bg-amber-50 border-amber-100" : "bg-blue-50 border-blue-100"
+                            }`}
                         >
                           <div className="flex items-center gap-2 mb-2">
                             {insight.severity === "high" ? (
@@ -1069,11 +1048,10 @@ export function AICoaching() {
                             {insight.description}
                           </p>
                           <div className="mt-3 flex items-center gap-2">
-                             <span className={`px-2 py-0.5 rounded-full text-xs font-bold uppercase ${
-                               insight.severity === "high" ? "bg-amber-200 text-amber-800" : "bg-blue-200 text-blue-800"
-                             }`}>
-                               {insight.severity} priority
-                             </span>
+                            <span className={`px-2 py-0.5 rounded-full text-xs font-bold uppercase ${insight.severity === "high" ? "bg-amber-200 text-amber-800" : "bg-blue-200 text-blue-800"
+                              }`}>
+                              {insight.severity} priority
+                            </span>
                           </div>
                         </motion.div>
                       ))}
@@ -1093,7 +1071,7 @@ export function AICoaching() {
                       <div className="absolute inset-x-6 inset-y-6 border-2 border-white/40" />
                       <div className="absolute left-1/2 top-6 bottom-6 w-0.5 bg-white/40" />
                       <div className="absolute top-1/2 left-6 right-6 h-0.5 bg-white/40" />
-                      
+
                       {/* Points */}
                       {analysisResult?.courtMap.map((point, index) => (
                         <motion.div
@@ -1101,14 +1079,13 @@ export function AICoaching() {
                           initial={{ scale: 0, opacity: 0 }}
                           animate={{ scale: 1, opacity: 1 }}
                           transition={{ delay: index * 0.05 }}
-                          className={`absolute w-3 h-3 rounded-full shadow-lg border border-white/50 -translate-x-1/2 -translate-y-1/2 ${
-                            point.result === "in" ? "bg-lime-400" : "bg-orange-500"
-                          }`}
+                          className={`absolute w-3 h-3 rounded-full shadow-lg border border-white/50 -translate-x-1/2 -translate-y-1/2 ${point.result === "in" ? "bg-lime-400" : "bg-orange-500"
+                            }`}
                           style={{ left: `${point.x}%`, top: `${point.y}%` }}
                         />
                       ))}
                     </div>
-                    
+
                     <div className="mt-4 flex items-center justify-center gap-6">
                       <div className="flex items-center gap-2">
                         <div className="w-3 h-3 rounded-full bg-lime-400" />
@@ -1130,42 +1107,42 @@ export function AICoaching() {
 
                     <div className="flex justify-center py-4">
                       <svg viewBox="0 0 200 200" className="w-64 h-64">
-                         <polygon points="100,20 176,76 147,165 53,165 24,76" fill="none" stroke="#E5E7EB" strokeWidth="1" />
-                         <polygon points="100,40 157,82 135,149 65,149 43,82" fill="none" stroke="#E5E7EB" strokeWidth="1" />
-                         <polygon points="100,60 138,88 123,133 77,133 62,88" fill="none" stroke="#E5E7EB" strokeWidth="1" />
-                         <polygon points="100,80 119,94 111,116 89,116 81,94" fill="none" stroke="#E5E7EB" strokeWidth="1" />
-                         
-                         {displayResult.skillRadar.map((skill, i) => {
+                        <polygon points="100,20 176,76 147,165 53,165 24,76" fill="none" stroke="#E5E7EB" strokeWidth="1" />
+                        <polygon points="100,40 157,82 135,149 65,149 43,82" fill="none" stroke="#E5E7EB" strokeWidth="1" />
+                        <polygon points="100,60 138,88 123,133 77,133 62,88" fill="none" stroke="#E5E7EB" strokeWidth="1" />
+                        <polygon points="100,80 119,94 111,116 89,116 81,94" fill="none" stroke="#E5E7EB" strokeWidth="1" />
+
+                        {displayResult.skillRadar.map((skill, i) => {
+                          const angle = (i * 2 * Math.PI) / 5 - Math.PI / 2;
+                          const radius = (skill.score / 100) * 80;
+                          return (
+                            <line key={i} x1="100" y1="100" x2={100 + Math.cos(angle) * 80} y2={100 + Math.sin(angle) * 80} stroke="#E5E7EB" strokeWidth="1" />
+                          );
+                        })}
+
+                        <motion.polygon
+                          points={displayResult.skillRadar.map((skill, i) => {
                             const angle = (i * 2 * Math.PI) / 5 - Math.PI / 2;
                             const radius = (skill.score / 100) * 80;
-                            return (
-                               <line key={i} x1="100" y1="100" x2={100 + Math.cos(angle) * 80} y2={100 + Math.sin(angle) * 80} stroke="#E5E7EB" strokeWidth="1" />
-                            );
-                         })}
-
-                         <motion.polygon
-                            points={displayResult.skillRadar.map((skill, i) => {
-                               const angle = (i * 2 * Math.PI) / 5 - Math.PI / 2;
-                               const radius = (skill.score / 100) * 80;
-                               return `${100 + Math.cos(angle) * radius},${100 + Math.sin(angle) * radius}`;
-                            }).join(" ")}
-                            fill="rgba(20, 184, 166, 0.2)"
-                            stroke="#14B8A6"
-                            strokeWidth="2"
-                            initial={{ scale: 0 }}
-                            animate={{ scale: 1 }}
-                            transition={{ duration: 1, ease: "easeOut" }}
-                         />
+                            return `${100 + Math.cos(angle) * radius},${100 + Math.sin(angle) * radius}`;
+                          }).join(" ")}
+                          fill="rgba(20, 184, 166, 0.2)"
+                          stroke="#14B8A6"
+                          strokeWidth="2"
+                          initial={{ scale: 0 }}
+                          animate={{ scale: 1 }}
+                          transition={{ duration: 1, ease: "easeOut" }}
+                        />
                       </svg>
                     </div>
 
                     <div className="grid grid-cols-5 gap-2 mt-2">
-                       {displayResult.skillRadar.map((skill, i) => (
-                          <div key={i} className="text-center">
-                             <p className="text-gray-400" style={{ fontSize: "0.6rem", fontWeight: 700 }}>{skill.skill}</p>
-                             <p className="text-teal-600 font-bold" style={{ fontSize: "0.8rem" }}>{skill.score}</p>
-                          </div>
-                       ))}
+                      {displayResult.skillRadar.map((skill, i) => (
+                        <div key={i} className="text-center">
+                          <p className="text-gray-400" style={{ fontSize: "0.6rem", fontWeight: 700 }}>{skill.skill}</p>
+                          <p className="text-teal-600 font-bold" style={{ fontSize: "0.8rem" }}>{skill.score}</p>
+                        </div>
+                      ))}
                     </div>
                   </div>
 
@@ -1213,30 +1190,29 @@ export function AICoaching() {
                         >
                           <div className="flex items-center justify-between mb-3">
                             <span className="bg-teal-600 text-white px-3 py-1 rounded-xl text-xs font-bold">{plan.day}</span>
-                            <span className={`px-2 py-0.5 rounded-full text-xs font-bold uppercase ${
-                              plan.intensity === "high" ? "bg-red-100 text-red-600" : "bg-green-100 text-green-600"
-                            }`}>
+                            <span className={`px-2 py-0.5 rounded-full text-xs font-bold uppercase ${plan.intensity === "high" ? "bg-red-100 text-red-600" : "bg-green-100 text-green-600"
+                              }`}>
                               {plan.intensity} Intensity
                             </span>
                           </div>
                           <p className="text-gray-900 font-bold mb-2" style={{ fontSize: "0.95rem" }}>{plan.focus}</p>
-                          
+
                           <div className="grid grid-cols-2 gap-3 mb-3">
-                             <div className="bg-white p-2.5 rounded-xl border border-gray-100">
-                                <p className="text-gray-400" style={{ fontSize: "0.6rem", fontWeight: 700 }}>COURT DRILL</p>
-                                <p className="text-gray-800 leading-tight mt-1" style={{ fontSize: "0.75rem", fontWeight: 600 }}>{plan.courtTraining}</p>
-                             </div>
-                             <div className="bg-white p-2.5 rounded-xl border border-gray-100">
-                                <p className="text-gray-400" style={{ fontSize: "0.6rem", fontWeight: 700 }}>HOME TRAINING</p>
-                                <p className="text-gray-800 leading-tight mt-1" style={{ fontSize: "0.75rem", fontWeight: 600 }}>{plan.homeTraining}</p>
-                             </div>
+                            <div className="bg-white p-2.5 rounded-xl border border-gray-100">
+                              <p className="text-gray-400" style={{ fontSize: "0.6rem", fontWeight: 700 }}>COURT DRILL</p>
+                              <p className="text-gray-800 leading-tight mt-1" style={{ fontSize: "0.75rem", fontWeight: 600 }}>{plan.courtTraining}</p>
+                            </div>
+                            <div className="bg-white p-2.5 rounded-xl border border-gray-100">
+                              <p className="text-gray-400" style={{ fontSize: "0.6rem", fontWeight: 700 }}>HOME TRAINING</p>
+                              <p className="text-gray-800 leading-tight mt-1" style={{ fontSize: "0.75rem", fontWeight: 600 }}>{plan.homeTraining}</p>
+                            </div>
                           </div>
 
                           <div className="bg-teal-50/50 p-2.5 rounded-xl border border-teal-50 flex items-start gap-2">
-                             <Lightbulb className="w-3.5 h-3.5 text-teal-600 mt-0.5" />
-                             <p className="text-teal-700" style={{ fontSize: "0.72rem" }}>
-                                <span className="font-bold">Recovery Tip:</span> {plan.restNote}
-                             </p>
+                            <Lightbulb className="w-3.5 h-3.5 text-teal-600 mt-0.5" />
+                            <p className="text-teal-700" style={{ fontSize: "0.72rem" }}>
+                              <span className="font-bold">Recovery Tip:</span> {plan.restNote}
+                            </p>
                           </div>
                         </motion.div>
                       ))}
